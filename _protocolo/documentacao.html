@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentação Técnica Unificada e Detalhada | SISAP Januária</title>
+  <!-- Tailwind CSS via CDN para renderização visual rica -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts para tipografia premium e de alta legibilidade -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4, h5, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    /* Estilos extras para impressão de alta qualidade */
+    @media print {
+      .print\:hidden {
+        display: none !important;
+      }
+      body {
+        background-color: white !important;
+        color: black !important;
+      }
+      .print-border {
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 8px !important;
+        margin-bottom: 2rem !important;
+        page-break-inside: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Cabeçalho Fixo -->
+  <header class="sticky top-0 z-40 w-full bg-slate-900 border-b border-slate-800 text-white shadow-md print:hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3.5">
+        <!-- Brasão ou Icone do Estado de MG Simplificado -->
+        <div class="w-11 h-11 bg-indigo-600 rounded-2xl flex items-center justify-center font-display font-black text-white text-xl tracking-wider shadow-inner">
+          MG
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-black tracking-tight leading-none text-white">SISAP JANUÁRIA</h1>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Portal de Documentação Técnica Unificada v3.4</span>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <span class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Sistema em Produção Ativa
+        </span>
+        <button onclick="window.print()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs transition-all duration-150 flex items-center gap-2 cursor-pointer shadow-md shadow-indigo-900/30">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+          Salvar Manual (PDF)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Corpo Principal da Documentação -->
+  <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 flex-1 flex flex-col lg:flex-row gap-10">
+    
+    <!-- Menu Lateral Fixo de Navegação -->
+    <aside class="w-full lg:w-72 shrink-0 space-y-6 print:hidden">
+      <div class="bg-white rounded-3xl border border-slate-100 p-6 shadow-sm sticky top-28 max-h-[calc(100vh-10rem)] overflow-y-auto space-y-6">
+        
+        <div>
+          <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-3">CONTEÚDO</h3>
+          <nav class="space-y-1">
+            <a href="#intro" class="group flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-slate-600 hover:text-indigo-600 hover:bg-indigo-50/50 rounded-xl transition-all">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-indigo-500"></span>
+              1. Visão Geral do Sistema
+            </a>
+            <a href="#arquitetura" class="group flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-slate-600 hover:text-indigo-600 hover:bg-indigo-50/50 rounded-xl transition-all">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-indigo-500"></span>
+              2. Arquitetura de Software
+            </a>
+            <a href="#arquivos" class="group flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-slate-600 hover:text-indigo-600 hover:bg-indigo-50/50 rounded-xl transition-all">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-indigo-500"></span>
+              3. Estrutura de Arquivos
+            </a>
+            <a href="#guias" class="group flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-slate-600 hover:text-indigo-600 hover:bg-indigo-50/50 rounded-xl transition-all font-semibold text-indigo-600 bg-indigo-50/30">
+              <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+              4. Guias de Ocorrência (Foco)
+            </a>
+            <a href="#pdf" class="group flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-slate-600 hover:text-indigo-600 hover:bg-indigo-50/50 rounded-xl transition-all">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-indigo-500"></span>
+              5. EasyPDF Suite
+            </a>
+            <a href="#taxacao" class="group flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-slate-600 hover:text-indigo-600 hover:bg-indigo-50/50 rounded-xl transition-all">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-indigo-500"></span>
+              6. Controle & Taxação
+            </a>
+            <a href="#database" class="group flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-slate-600 hover:text-indigo-600 hover:bg-indigo-50/50 rounded-xl transition-all">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-indigo-500"></span>
+              7. Modelo de Banco & Regras
+            </a>
+            <a href="#cotas" class="group flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-slate-600 hover:text-indigo-600 hover:bg-indigo-50/50 rounded-xl transition-all">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-indigo-500"></span>
+              8. Mitigação de Cotas
+            </a>
+            <a href="#setup" class="group flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-slate-600 hover:text-indigo-600 hover:bg-indigo-50/50 rounded-xl transition-all">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-indigo-500"></span>
+              9. Passo a Passo de Instalação
+            </a>
+          </nav>
+        </div>
+
+        <div class="pt-5 border-t border-slate-100">
+          <div class="p-4 bg-slate-50 rounded-2xl border border-slate-150 space-y-2">
+            <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest block">Nota de Segurança</span>
+            <p class="text-[10px] text-slate-500 leading-normal">
+              Este arquivo contém propriedade intelectual sensível e segredos industriais/governamentais de otimização de cotas de dados do SISAP Januária. Mantenha em local seguro.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal Detalhado -->
+    <main class="flex-1 space-y-16">
+      
+      <!-- Cartão de Hero Banner Principal -->
+      <section class="bg-gradient-to-br from-slate-900 via-[#1E293B] to-indigo-950 text-white p-8 sm:p-12 rounded-3xl border border-slate-850 shadow-xl relative overflow-hidden">
+        <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl"></div>
+        <div class="relative z-10 space-y-4">
+          <span class="px-3 py-1 bg-indigo-500/20 border border-indigo-400/30 rounded-lg text-[10px] font-black uppercase tracking-widest text-indigo-300">
+            Documentação Técnica Oficial &amp; Manual Geral
+          </span>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            SISAP JANUÁRIA <br><span class="text-indigo-400 text-2xl sm:text-3xl font-light">Ecossistema Corporativo SRE Januária/MG</span>
+          </h2>
+          <p class="text-slate-300 text-sm leading-relaxed max-w-3xl">
+            Bem-vindo ao memorial descritivo completo de engenharia de software do <strong>SISAP Januária</strong>. Este documento detalha minuciosamente todos os arquivos, estruturas de banco de dados, fluxo de dados corporativos, barramento de tempo real de presença de operadores e regras governamentais aplicadas ao controle de guias de ocorrências mensais.
+          </p>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 1: INTRODUÇÃO -->
+      <section id="intro" class="bg-white rounded-3xl border border-slate-100 p-8 shadow-sm scroll-mt-28 print-border">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-5 mb-6">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">01</div>
+          <h3 class="text-2xl font-black text-slate-900 tracking-tight">1. Visão Geral do Sistema e Desafios Estruturais</h3>
+        </div>
+        
+        <div class="space-y-4 text-slate-600 text-sm leading-relaxed">
+          <p>
+            O <strong>SISAP Januária</strong> é uma plataforma governamental corporativa criada sob medida para a <strong>Superintendência Regional de Ensino (SRE) de Januária</strong>, vinculada à Secretaria de Estado de Educação de Minas Gerais (SEE-MG). O seu escopo reside em unificar, fiscalizar, processar e auditar todas as ocorrências funcionais mensais de servidores das escolas públicas estaduais de sua circunscrição administrativa.
+          </p>
+          <p>
+            Anteriormente ao desenvolvimento do SISAP Januária, a consolidação mensal de eventos de pessoal (férias, faltas, admissões, designações, licenças médicas, alterações de carga horária e desligamentos) era realizada por planilhas manuais enviadas por correio eletrônico ou memorandos físicos. Esse modelo obsoleto sofria com:
+          </p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+            <div class="p-4 bg-rose-50 rounded-2xl border border-rose-100">
+              <span class="font-bold text-rose-950 text-xs flex items-center gap-2 mb-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                Inconsistência Operacional e Erros de Digitação
+              </span>
+              <p class="text-xs text-rose-800 leading-normal">
+                Servidores preenchiam termos funcionais e códigos de ocorrência de forma incorreta ou desalinhada com a legislação da SEE-MG, acarretando devoluções massivas de guias de pagamento e atrasos salariais.
+              </p>
+            </div>
+            
+            <div class="p-4 bg-rose-50 rounded-2xl border border-rose-100">
+              <span class="font-bold text-rose-950 text-xs flex items-center gap-2 mb-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                Vulnerabilidade Jurídica de Assinaturas
+              </span>
+              <p class="text-xs text-rose-800 leading-normal">
+                As guias eram assinadas à mão e digitalizadas, inviabilizando qualquer validação automatizada de integridade dos dados e permitindo adulterações intencionais ou acidentais de registros pós-assinatura.
+              </p>
+            </div>
+          </div>
+          
+          <p>
+            O SISAP Januária neutraliza de forma definitiva esses riscos ao digitalizar ponta a ponta o processo de preenchimento, estruturar assinaturas digitais amarradas a hashes criptográficos invioláveis, integrar calculadoras de dias úteis com feriados nacionais e automatizar o processo de fiscalização realizado pelos <strong>Taxadores</strong> da SRE.
+          </p>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 2: ARQUITETURA DE SOFTWARE -->
+      <section id="arquitetura" class="bg-white rounded-3xl border border-slate-100 p-8 shadow-sm scroll-mt-28 print-border">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-5 mb-6">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">02</div>
+          <h3 class="text-2xl font-black text-slate-900 tracking-tight">2. Arquitetura de Software e Pilha Tecnológica</h3>
+        </div>
+        
+        <div class="space-y-6 text-slate-600 text-sm leading-relaxed">
+          <p>
+            A plataforma é estruturada como uma <strong>Single Page Application (SPA)</strong> corporativa moderna de alta performance, projetada para funcionar com baixíssimo overhead de processamento no cliente. A stack tecnológica compreende:
+          </p>
+          
+          <ul class="space-y-3 pl-4 list-disc marker:text-indigo-500">
+            <li><strong>Interface (Frontend):</strong> React v18+ configurado com TypeScript, garantindo tipagem estática e segurança em tempo de desenvolvimento.</li>
+            <li><strong>Estilização:</strong> Tailwind CSS com customizações de fontes geométricas e monoespaçadas, criando uma identidade sóbria, elegante e focada na leitura de dados funcionais.</li>
+            <li><strong>Animações de Interface:</strong> <code class="bg-slate-150 font-mono text-xs px-1 rounded text-indigo-600">motion</code> (exportado do pacote <code class="bg-slate-150 font-mono text-xs px-1 rounded text-indigo-600">motion/react</code>) para transições fluidas de telas, menus colapsáveis e animações de status.</li>
+            <li><strong>Manipulador de Arquivos (PDF Suite):</strong> <code class="bg-slate-150 font-mono text-xs px-1 rounded text-indigo-600">pdf-lib</code> operando diretamente via arrays de bytes (ArrayBuffers) sem dependência externa de APIs de processamento em nuvem.</li>
+            <li><strong>Persistência Local (Banco de Dados):</strong> SQLite nativo do Node.js (<code class="bg-slate-150 font-mono text-xs px-1 rounded text-indigo-600">node:sqlite</code>), armazenado no arquivo <code class="bg-slate-150 font-mono text-xs px-1 rounded text-indigo-600">data/sisap.sqlite</code>, para guias de ocorrências, usuários, configurações globais e registros de taxação.</li>
+            <li><strong>Atualizações em Tempo Real:</strong> barramento SSE (<code class="bg-slate-150 font-mono text-xs px-1 rounded text-indigo-600">/api/events</code>) com fallback de consulta periódica a cada 20 segundos, cobrindo presença ativa (online/offline) e sincronização de guias.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 3: ESTRUTURA DE ARQUIVOS -->
+      <section id="arquivos" class="bg-white rounded-3xl border border-slate-100 p-8 shadow-sm scroll-mt-24 print-border">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-5 mb-6">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">03</div>
+          <h3 class="text-2xl font-black text-slate-900 tracking-tight">3. Detalhamento e Mapeamento de Arquivos</h3>
+        </div>
+        
+        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+          A árvore abaixo detalha minuciosamente a organização física do código do SISAP Januária:
+        </p>
+
+        <!-- Árvore Interativa Decorada -->
+        <div class="bg-slate-900 text-slate-300 rounded-3xl p-6 mb-8 font-mono text-xs overflow-x-auto leading-relaxed border border-slate-800">
+          <div class="text-indigo-400 font-bold mb-3">// MAPA FÍSICO DO REPOSITÓRIO DO SISTEMA</div>
+          <div>├── <span class="text-yellow-400 font-bold">public/</span> <span class="text-slate-500">// Arquivos estáticos servidos diretamente</span></div>
+          <div>│   ├── logo_header.png <span class="text-slate-500">// Logomarca oficial da Secretaria de Educação (SEE-MG)</span></div>
+          <div>│   ├── logo_header.webp <span class="text-slate-500">// Versão otimizada de alta fidelidade visual da logomarca</span></div>
+          <div>│   └── documentacao.html <span class="text-emerald-400 font-semibold">// Este portal unificado de documentação detalhada</span></div>
+          <div>├── <span class="text-yellow-400 font-bold">src/</span> <span class="text-slate-500">// Diretório raiz de código-fonte</span></div>
+          <div>│   ├── <span class="text-indigo-400 font-bold">components/</span> <span class="text-slate-500">// Componentes reutilizáveis e modulares</span></div>
+          <div>│   │   ├── AppTaxacao.tsx <span class="text-emerald-400 font-semibold">// Orquestrador e painel administrativo de taxações</span></div>
+          <div>│   │   ├── EasyPDF.tsx <span class="text-emerald-400 font-semibold">// Editor binário e suíte de manipulação de arquivos PDF</span></div>
+          <div>│   │   ├── FerramentasOperacionais.tsx <span class="text-slate-400">// Calculadoras de datas funcionais e calendário de feriados</span></div>
+          <div>│   │   ├── ManualGuia.tsx <span class="text-slate-400">// Manual normativo técnico para preenchimento de guias</span></div>
+          <div>│   │   ├── ProtocolarDocs.tsx <span class="text-slate-400">// Módulo de envio externo integrado com Google Forms governamental</span></div>
+          <div>│   │   ├── StateCoatOfArms.tsx <span class="text-slate-400">// Desenho SVG vetorial puro do brasão oficial de Minas Gerais</span></div>
+          <div>│   │   └── Taxacao.tsx <span class="text-slate-400">// View simplificada integrada de planilhas operacionais</span></div>
+          <div>│   ├── <span class="text-indigo-400 font-bold">lib/</span> <span class="text-slate-500">// Bibliotecas auxiliares core</span></div>
+          <div>│   │   ├── auth.ts <span class="text-emerald-400 font-semibold">// Login por e-mail/senha, sessões e troca de senha</span></div>
+          <div>│   │   ├── db.ts <span class="text-emerald-400 font-semibold">// Cliente REST do banco SQLite e assinatura de eventos SSE</span></div>
+          <div>│   │   └── error-handler.ts <span class="text-red-400 font-semibold">// Captura e tratamento resiliente de erros do banco</span></div>
+          <div>│   ├── <span class="text-indigo-400 font-bold">seeds/</span> <span class="text-slate-500">// Cargas estáticas iniciais (seeding)</span></div>
+          <div>│   │   └── schools.ts <span class="text-emerald-400">// Carga estática de todas as escolas da circunscrição Januária</span></div>
+          <div>│   ├── <span class="text-indigo-400 font-bold">utils/</span> <span class="text-slate-500">// Utilitários de lógica pura</span></div>
+          <div>│   │   └── manualHtml.ts <span class="text-slate-400">// Exportador automático de manuais para download offline</span></div>
+          <div>│   ├── App.tsx <span class="text-indigo-400 font-black">// Cérebro global do aplicativo (roteador, estados, listeners)</span></div>
+          <div>│   ├── types.ts <span class="text-indigo-400 font-black">// Tipos estruturados, interfaces estritas de dados</span></div>
+          <div>│   └── index.css <span class="text-slate-400">// Importação do Tailwind e variáveis de tema e tipografia</span></div>
+          <div>├── <span class="text-yellow-400 font-bold">server/</span> <span class="text-slate-500">// Backend Express + SQLite</span></div>
+          <div>│   ├── db.ts <span class="text-emerald-400 font-semibold">// Esquema SQLite, usuários, senhas, sessões e presença</span></div>
+          <div>│   ├── index.ts <span class="text-emerald-400 font-semibold">// API REST, autorização, SSE e servidor de arquivos</span></div>
+          <div>│   └── sqlite.d.ts <span class="text-slate-400">// Tipagens do módulo nativo node:sqlite</span></div>
+          <div>├── data/sisap.sqlite <span class="text-slate-500">// Banco de dados local (gerado em tempo de execução)</span></div>
+          <div>├── package.json <span class="text-slate-500">// Gerenciamento de scripts e dependências do Node</span></div>
+          <div>└── tsconfig.json <span class="text-slate-500">// Regras de compilação estrita do TypeScript</span></div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 4: SISTEMA DE GUIAS DE OCORRÊNCIA (FOCO) -->
+      <section id="guias" class="bg-white rounded-3xl border border-slate-100 p-8 shadow-sm scroll-mt-28 print-border">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-5 mb-6">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">04</div>
+          <h3 class="text-2xl font-black text-slate-900 tracking-tight">4. Detalhamento Fino do Sistema de Guias de Ocorrência</h3>
+        </div>
+        
+        <div class="space-y-8 text-slate-600 text-sm leading-relaxed">
+          <p>
+            O <strong>Sistema de Guias de Ocorrência</strong> é o núcleo de processamento do SISAP Januária. Ele é projetado para atuar de forma a garantir que toda movimentação de servidor seja rastreada, tipada de forma rígida, assinada por autoridades competentes e facilmente validada por terceiros através de um portal público de auditoria.
+          </p>
+
+          <!-- Subtópico 4.1: Ciclo de Vida da Guia -->
+          <div class="space-y-4">
+            <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+              4.1. Ciclo de Vida Completo da Guia Mensal (State Machine)
+            </h4>
+            <p>
+              As guias de ocorrências funcionam sob uma máquina de estados finita estrita. A transição de estados protege as informações de alterações não autorizadas. Veja as regras e fluxos de cada fase:
+            </p>
+            
+            <div class="border border-slate-100 rounded-2xl overflow-hidden shadow-inner bg-slate-50 p-6 space-y-4">
+              <!-- Grid de Estados Detalhados -->
+              <div class="space-y-4">
+                <div class="flex gap-4 p-4 bg-white rounded-xl border border-slate-150">
+                  <div class="shrink-0"><span class="px-2 py-1 rounded bg-gray-100 text-gray-600 font-mono text-[10px] font-bold uppercase">NÃO INICIADA</span></div>
+                  <div>
+                    <h5 class="text-xs font-bold text-slate-900">Estado Padrão Inicial</h5>
+                    <p class="text-xs text-slate-500 mt-1">O mês de referência foi criado pelo administrador, mas a escola correspondente ainda não inseriu nenhum registro funcional de servidor. Não consome espaço no banco.</p>
+                  </div>
+                </div>
+
+                <div class="flex gap-4 p-4 bg-white rounded-xl border border-slate-150">
+                  <div class="shrink-0"><span class="px-2 py-1 rounded bg-blue-50 text-blue-600 font-mono text-[10px] font-bold uppercase">EM PREENCHIMENTO</span></div>
+                  <div>
+                    <h5 class="text-xs font-bold text-slate-900">Fase Ativa de Digitação (Escola)</h5>
+                    <p class="text-xs text-slate-500 mt-1">A escola adicionou um ou mais servidores na lista de ocorrências. O documento é criado no banco SQLite. Nesta fase, os diretores e secretários podem adicionar, editar e excluir registros de ocorrências sem restrição.</p>
+                  </div>
+                </div>
+
+                <div class="flex gap-4 p-4 bg-white rounded-xl border border-slate-150">
+                  <div class="shrink-0"><span class="px-2 py-1 rounded bg-amber-50 text-amber-700 font-mono text-[10px] font-bold uppercase">PENDENTE ASSINATURA</span></div>
+                  <div>
+                    <h5 class="text-xs font-bold text-slate-900">Bloqueio Provisório e Validação Interna</h5>
+                    <p class="text-xs text-slate-500 mt-1">Os dados de preenchimento foram finalizados pela secretaria da escola. Os botões de adição e exclusão são temporariamente desabilitados, aguardando a rubrica e aposição de assinatura do Diretor Escolar.</p>
+                  </div>
+                </div>
+
+                <div class="flex gap-4 p-4 bg-white rounded-xl border border-slate-150">
+                  <div class="shrink-0"><span class="px-2 py-1 rounded bg-indigo-50 text-indigo-700 font-mono text-[10px] font-bold uppercase">EM ANÁLISE / SUBMETIDA</span></div>
+                  <div>
+                    <h5 class="text-xs font-bold text-slate-900">Transferência de Custódia (SRE)</h5>
+                    <p class="text-xs text-slate-500 mt-1">A guia foi digitalmente assinada pelo diretor. Os dados são <strong>congelados permanentemente no lado da escola</strong> (read-only total). O lote de ocorrências é transferido para a fila de triagem e taxação dos Inspetores Escolares e Taxadores na SRE.</p>
+                  </div>
+                </div>
+
+                <div class="flex gap-4 p-4 bg-white rounded-xl border border-slate-150">
+                  <div class="shrink-0"><span class="px-2 py-1 rounded bg-emerald-50 text-emerald-700 font-mono text-[10px] font-bold uppercase">HOMOLOGADA</span></div>
+                  <div>
+                    <h5 class="text-xs font-bold text-slate-900">Conclusão do Ciclo de Auditoria</h5>
+                    <p class="text-xs text-slate-500 mt-1">O Inspetor/Taxador verificou todos os registros, inseriu observações de conformidade no SISAP Estadual, marcou a guia como validada e encerrou o processo do mês. Nenhuma alteração de dados é permitida por nenhuma das partes.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtópico 4.2: Algoritmo de Assinatura e Blindagem -->
+          <div class="space-y-4">
+            <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+              4.2. Criptografia Semântica: Algoritmo de Blindagem da Assinatura
+            </h4>
+            <p>
+              Para assegurar que nenhum dado seja alterado fraudulentamente após o diretor da escola assinar o documento, o SISAP Januária adota um algoritmo de <strong>Assinatura Baseada em Conteúdo Semântico</strong>.
+            </p>
+            <p>
+              Em vez de apenas gravar um booleano de confirmação (ex: <code class="bg-slate-100 font-mono text-xs px-1 text-slate-700">signed: true</code>), o sistema extrai todos os dados dos registros de ocorrências (MASP, Nome, Tipo de Ocorrência, Carga Horária, Detalhes), concatena em uma string única estruturada e concatena com a chave privada de identificação do usuário assinante (<code class="bg-slate-100 font-mono text-xs px-1 text-slate-700">currentUser.uid</code>) e um salt temporal. Essa string é convertida em um Hash de Verificação Único.
+            </p>
+            
+            <div class="bg-slate-900 text-slate-300 rounded-2xl p-5 font-mono text-xs overflow-x-auto leading-relaxed border border-slate-850">
+              <span class="text-indigo-400 font-bold block mb-2">// ALGORITMO INTEGRADO DE CRIAÇÃO E VALIDAÇÃO DE SIGNATURE DE GUIA</span>
+              <div>const generateGuideHash = (guide: OccurrenceGuide, userId: string) => {</div>
+              <div class="pl-4 text-slate-500">// 1. Concatena os campos estruturais primários da Guia</div>
+              <div class="pl-4">let semanticString = `${guide.school.code}-${guide.monthRef}-${guide.type}`;</div>
+              <div class="pl-4 text-slate-500">// 2. Varre todos os registros de ocorrências ordenadamente para fixar a ordem semântica</div>
+              <div class="pl-4">const sortedRecords = [...guide.records].sort((a, b) => a.masp.localeCompare(b.masp));</div>
+              <div class="pl-4">sortedRecords.forEach(r => {</div>
+              <div class="pl-8">semanticString += `|${r.masp}-${r.nome}-${r.cargo}-${r.tipoOcorrencia}-${r.periodo}`;</div>
+              <div class="pl-4">});</div>
+              <div class="pl-4 text-slate-500">// 3. Agrega metadados do assinante</div>
+              <div class="pl-4">semanticString += `|signer:${userId}`;</div>
+              <div class="pl-4 text-slate-500">// 4. Gera hash robusto e representativo baseado no string concatenado</div>
+              <div class="pl-4">return customBase64Sha256(semanticString);</div>
+              <div>};</div>
+            </div>
+
+            <p>
+              Se algum operador mal-intencionado ou vírus tentar alterar um registro funcional de servidor diretamente no banco SQLite sem refazer o fluxo de assinatura oficial, o portal de validação detectará imediatamente a divergência de hash, invalidando o selo oficial e alertando os inspetores da SRE sobre fraude documental.
+            </p>
+          </div>
+
+          <!-- Subtópico 4.3: Formulários e Regras Técnicas de Campos -->
+          <div class="space-y-4">
+            <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+              4.3. Anatomia do Registro de Ocorrência (Campos e Regras Estritas)
+            </h4>
+            <p>
+              Cada guia de ocorrência possui um array dinâmico de objetos do tipo <code class="bg-slate-100 font-mono text-xs px-1 text-indigo-600">OccurrenceRecord</code>. Estes são os campos validados e suas regras de integridade na interface:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200">
+                <span class="font-bold text-xs text-slate-950 block mb-2">Campos Cadastrais Primários</span>
+                <ul class="space-y-1.5 text-xs text-slate-600 list-disc pl-4">
+                  <li><strong>id:</strong> UUID interno temporário para manipulação segura de estado em lote no React.</li>
+                  <li><strong>masp (Matrícula do Servidor):</strong> String numérica validada. Deve obedecer estritamente à máscara de hifens oficial de Minas Gerais (Ex: <code class="bg-slate-100 px-1 rounded">1147871-6</code>).</li>
+                  <li><strong>adm (Admissão):</strong> Campo numérico de 2 dígitos (Ex: <code class="bg-slate-100 px-1 rounded">01</code>, <code class="bg-slate-100 px-1 rounded">02</code>) representando o número do contrato funcional do servidor.</li>
+                  <li><strong>nome:</strong> Nome completo do servidor em caixa alta (forçado automaticamente por CSS/JS para manter o padrão governamental).</li>
+                </ul>
+              </div>
+
+              <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200">
+                <span class="font-bold text-xs text-slate-950 block mb-2">Campos de Movimentação Funcional</span>
+                <ul class="space-y-1.5 text-xs text-slate-600 list-disc pl-4">
+                  <li><strong>cargo:</strong> Cargo do servidor na SEE-MG (Ex: PEB - Anos Iniciais, EEB, ASB, TDE, ANE).</li>
+                  <li><strong>tipoOcorrencia:</strong> Código específico do evento homologado (Ex: Falta Médica, Licença Maternidade, Férias Prêmio, Greve).</li>
+                  <li><strong>periodo / datas:</strong> Data inicial e final que definem o intervalo de tempo em que a ocorrência ocorreu.</li>
+                  <li><strong>horas / dias:</strong> Quantidade líquida de tempo descontada ou registrada para efeitos de pagamento mensal.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtópico 4.4: Redação Oficial Automatizada -->
+          <div class="space-y-4">
+            <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+              4.4. Algoritmo de Geração de Redação Oficial Consolidada
+            </h4>
+            <p>
+              Para eliminar variações subjetivas na escrituração funcional, o sistema possui templates integrados que transformam os inputs numéricos e seleções de combos em termos de redação jurídica formal baseada nos manuais de redação da SEE-MG.
+            </p>
+            <p>
+              Veja o mapeamento lógico para geração de redações funcionais de <strong>Licenças e Afastamentos</strong>:
+            </p>
+
+            <div class="bg-slate-900 text-slate-300 rounded-2xl p-5 font-mono text-xs overflow-x-auto leading-relaxed border border-slate-850">
+              <span class="text-indigo-400 font-bold block mb-2">// TEMPLATE DINÂMICO DE REDAÇÃO OFICIAL DO SISAP</span>
+              <div>const buildOfficialRedaction = (record: OccurrenceRecord) => {</div>
+              <div class="pl-4">const base = `Masp ${record.masp}, Adm ${record.adm}, ${record.nome}, ${record.cargo}:`;</div>
+              <div class="pl-4">if (record.tipoOcorrencia === 'Falta Médica') {</div>
+              <div class="pl-8">return `${base} Afastamento para tratamento de saúde por ${record.dias} dia(s), no período de ${record.dataInicio} a ${record.dataFim}, conforme Atestado Médico homologado pela Perícia Oficial do Estado.`;</div>
+              <div class="pl-4">}</div>
+              <div class="pl-4">if (record.tipoOcorrencia === 'Admissão QI') {</div>
+              <div class="pl-8">return `${base} Admitido em exercício a contar de ${record.dataInicio}, sob regime de designação temporária nos termos da Lei nº 10.254/1990 e QI nº ${record.numeroDocumento}.`;</div>
+              <div class="pl-4">}</div>
+              <div class="pl-4">return `${base} Registrada ocorrência de ${record.tipoOcorrencia} no período de ${record.periodo} correspondente a ${record.total} unidade(s).`;</div>
+              <div>};</div>
+            </div>
+          </div>
+
+          <!-- Subtópico 4.5: Contratações Nova e Importação de QI -->
+          <div class="space-y-4">
+            <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+              4.5. Modelo Contratações Nova e Importação de QI
+            </h4>
+            <p>
+              O modelo <strong>Contratações Nova</strong> reutiliza integralmente o formulário, as validações, a impressão e a análise do modelo Contratações. A diferença é a possibilidade de importar o <strong>Quadro Informativo (QI) - Cargo / Função Pública</strong> em PDF para preencher o registro automaticamente.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200">
+                <span class="font-bold text-xs text-slate-950 block mb-2">Fluxo de Importação</span>
+                <ol class="space-y-1.5 text-xs text-slate-600 list-decimal pl-4">
+                  <li>Abra uma guia <strong>Contratações Nova</strong> e clique em <strong>Inserir Novo Registro</strong>.</li>
+                  <li>Clique em <strong>Selecionar QI</strong> e escolha o PDF do Quadro Informativo.</li>
+                  <li>O sistema lê o PDF no próprio navegador e preenche os campos da guia.</li>
+                  <li>Confira os dados e os avisos exibidos; qualquer campo pode ser ajustado manualmente.</li>
+                  <li>Clique em <strong>Inserir na Guia</strong> após revisar a pré-visualização da redação.</li>
+                </ol>
+              </div>
+
+              <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200">
+                <span class="font-bold text-xs text-slate-950 block mb-2">Dados Extraídos do QI</span>
+                <ul class="space-y-1.5 text-xs text-slate-600 list-disc pl-4">
+                  <li>Código do município, código e descrição da unidade administrativa.</li>
+                  <li>Motivo, situação e respectivos códigos (caixas de seleção).</li>
+                  <li>Nome do servidor, MASP/DV e número de admissão.</li>
+                  <li>Situação funcional, código de recebimento e dados do cargo (símbolo, nível e grau).</li>
+                  <li>Situação de exercício, local de lotação, local de exercício e zona rural.</li>
+                  <li>Grupo/código de natureza, período de vigência e todas as linhas de carga horária (campo 18).</li>
+                  <li>Dados do substituído (campo 19), quando preenchido.</li>
+                  <li>Diretor e inspetor responsáveis pela validação do QI.</li>
+                </ul>
+              </div>
+            </div>
+
+            <p>
+              A leitura é feita por <code class="bg-slate-100 font-mono text-xs px-1 text-slate-700">src/lib/qiParser.ts</code> (carregamento do PDF com <code class="bg-slate-100 font-mono text-xs px-1 text-slate-700">pdfjs-dist</code>) e <code class="bg-slate-100 font-mono text-xs px-1 text-slate-700">src/lib/qiParserCore.ts</code> (interpretação pura, sem dependência do navegador). O texto é agrupado em linhas pela coordenada vertical e associado às colunas pela coordenada horizontal. As caixas de seleção do QI são imagens de 25 x 25 px; a variante marcada é identificada pela maior quantidade de pixels opacos e, como fallback, pela frequência entre as duas variantes.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 bg-emerald-50/60 rounded-2xl border border-emerald-200">
+                <span class="font-bold text-xs text-emerald-900 block mb-2">Campo 18 — Carga Horária</span>
+                <p class="text-xs text-slate-600">
+                  A tabela do QI pode conter até três linhas de carga horária. Todas as linhas preenchidas são importadas para a tabela da guia, preservando tipo, nível, modalidade, matéria, quantidade de aulas e turno de cada uma.
+                </p>
+              </div>
+
+              <div class="p-4 bg-indigo-50/60 rounded-2xl border border-indigo-200">
+                <span class="font-bold text-xs text-indigo-900 block mb-2">Campo 19 — Dados do Substituído</span>
+                <p class="text-xs text-slate-600">
+                  Se o campo 19 estiver em branco, a vaga é tratada como <strong>em cargo vago</strong>. Se houver qualquer dado preenchido, a vaga é tratada como <strong>em substituição</strong> e os dados do substituído (nome, MASP, admissão, cargo e natureza) são levados para o formulário.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-slate-900 text-slate-300 rounded-2xl p-5 font-mono text-xs overflow-x-auto leading-relaxed border border-slate-850">
+              <span class="text-indigo-400 font-bold block mb-2">// MAPEAMENTO MOTIVO + SITUAÇÃO PARA O TIPO DE CONTRATAÇÃO</span>
+              <div>Motivo 1 - Contrato Magistério + Situação 1 - Inclusão  =&gt; Contrato magistério / Contrato administrativo</div>
+              <div>Motivo 1 - Contrato Magistério + Situação 2 ou 3       =&gt; Altera contrato magistério / Altera contrato administrativo</div>
+              <div>Motivo 2 - Dispensa                                    =&gt; Dispensa - Contrato magistério / Dispensa - Contrato administrativo</div>
+              <div>Motivo 3 - Cargo/Função Pública + Situação 1           =&gt; Nomeação</div>
+              <div>Motivo 3 - Cargo/Função Pública + Situação 2 ou 3      =&gt; Exoneração</div>
+            </div>
+
+            <p>
+              O cargo é montado pela concatenação de <strong>símbolo + nível + grau</strong> (por exemplo, <code class="bg-slate-100 font-mono text-xs px-1 text-slate-700">PEBD1A</code>); a Categoria Profissional não é incluída no cargo. Nos cargos de contrato administrativo o <strong>nível é ignorado</strong>, ficando o cargo como <strong>símbolo + grau</strong> (por exemplo, <code class="bg-slate-100 font-mono text-xs px-1 text-slate-700">ATBA</code>). A natureza é composta por <strong>grupo + "-" + código</strong> (por exemplo, <code class="bg-slate-100 font-mono text-xs px-1 text-slate-700">07-020</code>). Quando a carga horária está presente no QI, a seção correspondente é aberta automaticamente e recebe todas as linhas do campo 18. Divergências (escola do QI diferente da escola selecionada, campos não localizados, mais de um substituído etc.) são exibidas como avisos antes da inserção.
+            </p>
+
+            <p>
+              A importação ocorre <strong>somente no navegador</strong>: o PDF não é enviado ao servidor nem armazenado no SQLite. Apenas os dados revisados e confirmados pelo usuário são gravados na guia.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 5: EASYPDF SUITE -->
+      <section id="pdf" class="bg-white rounded-3xl border border-slate-100 p-8 shadow-sm scroll-mt-28 print-border">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-5 mb-6">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">05</div>
+          <h3 class="text-2xl font-black text-slate-900 tracking-tight">5. EasyPDF Suite: Engenharia de Manipulação de Binários</h3>
+        </div>
+        
+        <div class="space-y-6 text-slate-600 text-sm leading-relaxed">
+          <p>
+            O módulo <strong>EasyPDF</strong> (<code class="bg-slate-100 font-mono text-xs px-1 text-slate-700">src/components/EasyPDF.tsx</code>) é um dos subsistemas mais complexos do SISAP Januária. Ele resolve um gargalo crítico na manipulação de documentos eletrônicos na SRE Januária: a necessidade de juntar, cortar, paginar e assinar PDFs de forma segura e imediata, sem depender de softwares de terceiros pagos ou sites inseguros de internet.
+          </p>
+
+          <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-4">
+            <h4 class="text-sm font-bold text-slate-900">Operações Binárias de Baixo Nível Suportadas</h4>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 bg-white rounded-xl border border-slate-150">
+                <span class="font-bold text-indigo-700 text-xs block mb-1">Fusão Segura (PDF Merge)</span>
+                <p class="text-xs text-slate-500 leading-normal">
+                  Lê arquivos sequenciais informados no input, descompacta cada estrutura de bytes via <code class="bg-slate-100 font-mono text-[10px] px-1 rounded">PDFDocument.load()</code>, copia os dicionários de objetos e dados das páginas desejadas para uma nova instância limpa, unificando os documentos sem perder fontes, links ou compressões originais de imagem.
+                </p>
+              </div>
+
+              <div class="p-4 bg-white rounded-xl border border-slate-150">
+                <span class="font-bold text-indigo-700 text-xs block mb-1">Divisão com Recorte (Split)</span>
+                <p class="text-xs text-slate-500 leading-normal">
+                  Permite o fatiamento preciso de PDFs gigantescos de relatórios em arquivos menores. O usuário pode passar intervalos específicos (ex: <code class="bg-slate-100 font-mono text-[10px] px-1 rounded">1-5, 10, 15-20</code>) e o motor binário cria instâncias menores imediatamente prontas para download.
+                </p>
+              </div>
+
+              <div class="p-4 bg-white rounded-xl border border-slate-150">
+                <span class="font-bold text-indigo-700 text-xs block mb-1">Numeração Inteligente de Páginas</span>
+                <p class="text-xs text-slate-500 leading-normal">
+                  Analisa dinamicamente a largura e altura física de cada página do PDF individualmente (suporta rotação automática e mistura de orientação retrato/paisagem) e insere textos no formato <code class="bg-slate-100 font-mono text-[10px] px-1 rounded">Página X de Y</code> em posições milimetricamente calculadas na margem física do arquivo.
+                </p>
+              </div>
+
+              <div class="p-4 bg-white rounded-xl border border-slate-150">
+                <span class="font-bold text-indigo-700 text-xs block mb-1">Chancelamento Visual e Assinatura</span>
+                <p class="text-xs text-slate-500 leading-normal">
+                  Insere um carimbo formal com o brasão oficial do Estado, nome, MASP e data do operador em coordenadas específicas selecionáveis ou automáticas. O arquivo PDF final tem seus bytes modificados para receber a gravação direta dos caracteres vetoriais da assinatura, mantendo a compatibilidade com o padrão internacional de visualizadores de PDF.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 6: CONTROLE & TAXAÇÃO -->
+      <section id="taxacao" class="bg-white rounded-3xl border border-slate-100 p-8 shadow-sm scroll-mt-28 print-border">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-5 mb-6">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">06</div>
+          <h3 class="text-2xl font-black text-slate-900 tracking-tight">6. Módulo de Triagem, Monitoramento e Taxação</h3>
+        </div>
+        
+        <div class="space-y-6 text-slate-600 text-sm leading-relaxed">
+          <p>
+            O fluxo de triagem e controle de ocorrências mensais na SRE Januária é executado através do painel de <strong>Taxação</strong> e ferramentas operacionais. Este módulo foi desenhado para atuar como o consolidador de informações corporativas da Superintendência de Ensino.
+          </p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
+            <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200">
+              <span class="font-bold text-slate-900 text-sm block mb-2">A. Atribuição Dinâmica de Escolas a Taxadores</span>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                Administradores cadastram os <strong>Taxadores</strong> (servidores internos da SRE) e associam a cada um deles as escolas sob sua custódia e responsabilidade fiscal de triagem. Quando um taxador faz login no SISAP Januária, o sistema filtra e exibe em tempo real apenas as guias enviadas pelas escolas atribuídas a ele, reduzindo a poluição visual na tela de monitoramento e protegendo os dados funcionais.
+              </p>
+            </div>
+
+            <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200">
+              <span class="font-bold text-slate-900 text-sm block mb-2">B. Auditoria Individual de Registros de Ocorrência</span>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                Dentro do lote de cada escola, o taxador analisa ocorrência por ocorrência individualmente. Ele pode marcar o registro funcional como "Homologado", "Rejeitado" ou "Em Análise", além de acoplar notas fiscais explicativas de conformidade que ficam gravadas em metadados dentro da própria guia para rastreabilidade de auditoria interna.
+              </p>
+            </div>
+          </div>
+          
+          <p>
+            Com todos os registros de uma determinada região analisados, o taxador clica em "Consolidação de Dados". O sistema compila todas as ocorrências validadas em formato estruturado de lote e as disponibiliza para exportação em CSV unificado, permitindo a importação direta das ocorrências processadas no sistema de folha de pagamento estadual (SISAP Central) com 100% de precisão de caracteres e sem digitação manual.
+          </p>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 7: MODELO DE BANCO & REGRAS -->
+      <section id="database" class="bg-white rounded-3xl border border-slate-100 p-8 shadow-sm scroll-mt-28 print-border">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-5 mb-6">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">07</div>
+          <h3 class="text-2xl font-black text-slate-900 tracking-tight">7. Modelagem do Banco de Dados e Regras de Segurança</h3>
+        </div>
+        
+        <div class="space-y-6 text-slate-600 text-sm leading-relaxed">
+          <p>
+            A modelagem de dados do SISAP Januária prioriza o isolamento de dados funcionais corporativos e a conformidade legal com a Lei Geral de Proteção de Dados Pessoais (LGPD).
+          </p>
+
+          <h4 class="text-base font-bold text-slate-900">Mapeamento Fino das Tabelas SQLite</h4>
+          <div class="space-y-4">
+            <div class="bg-slate-900 text-slate-300 rounded-2xl p-5 font-mono text-xs overflow-x-auto border border-slate-800">
+              <span class="text-indigo-400 font-bold block mb-2">// Tabela: users (colunas explícitas)</span>
+              <div>(</div>
+              <div class="pl-4">id TEXT PRIMARY KEY,</div>
+              <div class="pl-4">email TEXT NOT NULL UNIQUE,</div>
+              <div class="pl-4">login TEXT NOT NULL UNIQUE COLLATE NOCASE,</div>
+              <div class="pl-4">password_hash TEXT NOT NULL, <span class="text-slate-500">// scrypt$salt$hash</span></div>
+              <div class="pl-4">must_change_password INTEGER NOT NULL DEFAULT 1,</div>
+              <div class="pl-4">name TEXT NOT NULL, masp TEXT, role TEXT NOT NULL,</div>
+              <div class="pl-4">assigned_schools TEXT NOT NULL DEFAULT '[]', <span class="text-slate-500">// JSON</span></div>
+              <div class="pl-4">last_accesses TEXT NOT NULL DEFAULT '[]', <span class="text-slate-500">// JSON</span></div>
+              <div class="pl-4">is_online INTEGER NOT NULL DEFAULT 0, last_heartbeat TEXT</div>
+              <div>)</div>
+            </div>
+
+            <div class="bg-slate-900 text-slate-300 rounded-2xl p-5 font-mono text-xs overflow-x-auto border border-slate-800">
+              <span class="text-indigo-400 font-bold block mb-2">// Tabela: schools (colunas explícitas)</span>
+              <div>(</div>
+              <div class="pl-4">id TEXT PRIMARY KEY,</div>
+              <div class="pl-4">code TEXT NOT NULL UNIQUE,</div>
+              <div class="pl-4">name TEXT NOT NULL,</div>
+              <div class="pl-4">municipality TEXT NOT NULL DEFAULT '',</div>
+              <div class="pl-4">director_name TEXT NOT NULL DEFAULT '',</div>
+              <div class="pl-4">director_masp TEXT NOT NULL DEFAULT '',</div>
+              <div class="pl-4">assigned_taxadores TEXT NOT NULL DEFAULT '[]', <span class="text-slate-500">// JSON</span></div>
+              <div class="pl-4">created_at TEXT NOT NULL, updated_at TEXT NOT NULL</div>
+              <div>)</div>
+            </div>
+
+            <div class="bg-slate-900 text-slate-300 rounded-2xl p-5 font-mono text-xs overflow-x-auto border border-slate-800">
+              <span class="text-indigo-400 font-bold block mb-2">// Tabelas de documentos: guides, notices, settings, pdf_signatures</span>
+              <div>(</div>
+              <div class="pl-4">id TEXT PRIMARY KEY,</div>
+              <div class="pl-4">data TEXT NOT NULL, <span class="text-slate-500">// documento completo serializado em JSON</span></div>
+              <div class="pl-4">created_at TEXT NOT NULL, updated_at TEXT NOT NULL</div>
+              <div>)</div>
+              <div class="text-slate-500 mt-2">// Consultas por campo (ex.: guides por schoolCode/mês) são resolvidas lendo o JSON</div>
+              <div class="text-slate-500">// e aplicando os filtros equivalentes no servidor Express.</div>
+            </div>
+          </div>
+
+          <h4 class="text-base font-bold text-slate-900">Autenticação, Sessões e Política de Acesso</h4>
+          <p>
+            O acesso é feito exclusivamente por <strong>login e senha</strong> (sem provedores externos como Google). O login corresponde à parte antes do <code class="bg-slate-100 font-mono px-1 rounded text-slate-800">@</code> do e-mail institucional. Todo usuário novo recebe a senha inicial <code class="bg-slate-100 font-mono px-1 rounded text-slate-800">123456</code> e é obrigado a alterá-la no primeiro acesso.
+          </p>
+
+          <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200">
+            <ul class="space-y-3 text-xs text-slate-600 list-disc pl-4 leading-relaxed">
+              <li><strong>Senhas:</strong> armazenadas apenas como hash <code class="bg-slate-100 font-mono px-1 rounded text-slate-800">scrypt$salt$hash</code>; nunca em texto puro.</li>
+              <li><strong>Sessões:</strong> tokens aleatórios persistidos na tabela <code class="bg-slate-100 font-mono px-1 rounded text-slate-800">sessions</code> com validade e remoção automática no logout.</li>
+              <li><strong>Isolamento de Cadastro de Usuários (LGPD Estrita):</strong> um operador com perfil "Escola" só pode ler ou alterar o próprio registro. A listagem completa de usuários é restrita a administradores.</li>
+              <li><strong>Troca obrigatória de senha:</strong> enquanto <code class="bg-slate-100 font-mono px-1 rounded text-slate-800">must_change_password</code> estiver ativo, o servidor bloqueia qualquer gravação que não seja a própria troca de senha.</li>
+              <li><strong>Reset administrativo:</strong> o administrador pode redefinir a senha de qualquer usuário para <code class="bg-slate-100 font-mono px-1 rounded text-slate-800">123456</code>, reativando a troca obrigatória.</li>
+              <li><strong>Proteção a Metadados de Assinaturas:</strong> os documentos de <code class="bg-slate-100 font-mono px-1 rounded text-slate-800">pdf_signatures</code> são gravados uma única vez e ficam disponíveis para leitura pública de integridade.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 8: MITIGAÇÃO DE COTAS -->
+      <section id="cotas" class="bg-white rounded-3xl border border-slate-100 p-8 shadow-sm scroll-mt-28 print-border">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-5 mb-6">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">08</div>
+          <h3 class="text-2xl font-black text-slate-900 tracking-tight">8. Otimizações de Performance e Sincronização de Dados</h3>
+        </div>
+        
+        <div class="space-y-6 text-slate-600 text-sm leading-relaxed">
+          <p>
+            Durante os picos mensais de entrega de ocorrências, o sistema lida com acessos concorrentes de centenas de computadores escolares espalhados pela vasta extensão territorial da SRE Januária. Com o banco 100% SQLite local, não há cotas de leitura/escrita nem faturamento por transação; o desafio passa a ser manter a interface atualizada sem sobrecarregar o servidor.
+          </p>
+          <p>
+            O SISAP Januária implementa <strong>três soluções integradas de desempenho e sincronização</strong>, garantindo resposta rápida e atualizações em tempo real:
+          </p>
+
+          <div class="space-y-4">
+            <div class="p-5 bg-indigo-50/50 rounded-2xl border border-indigo-100">
+              <h4 class="font-bold text-indigo-900 text-sm flex items-center gap-2 mb-1">
+                A. Consultas Sob Demanda e Sincronização por Eventos (SSE)
+              </h4>
+              <p class="text-xs text-indigo-750 leading-relaxed">
+                <strong>Cenário anterior:</strong> manter listeners abertos para todas as tabelas gerava tráfego e processamento desnecessários em telas secundárias, além de exigir um serviço de banco externo.
+              </p>
+              <p class="text-xs text-indigo-750 leading-relaxed mt-2">
+                <strong>Solução aplicada:</strong> os dados são carregados por requisições REST pontuais em <code class="bg-slate-100 font-mono text-[10px] text-slate-800 px-1 rounded">/api/documents/:collection</code> apenas quando a tela ou o login precisa deles. Atualizações em tempo real usam um canal SSE único (<code class="bg-slate-100 font-mono text-[10px] text-slate-800 px-1 rounded">/api/events</code>), com polling de 20 segundos como contingência. Ao trocar de tela, as assinaturas são encerradas imediatamente.
+              </p>
+            </div>
+
+            <div class="p-5 bg-indigo-50/50 rounded-2xl border border-indigo-100">
+              <h4 class="font-bold text-indigo-900 text-sm flex items-center gap-2 mb-1">
+                B. Presença com Heartbeat Controlado no Próprio SQLite
+              </h4>
+              <p class="text-xs text-indigo-750 leading-relaxed">
+                <strong>Cenário anterior:</strong> para mostrar quem está online, era necessário um serviço externo de sockets, com timestamps gravados em um banco remoto.
+              </p>
+              <p class="text-xs text-indigo-750 leading-relaxed mt-2">
+                <strong>Solução aplicada:</strong> o status presencial é gravado nas colunas <code class="bg-slate-100 font-mono text-[10px] text-slate-800 px-1 rounded">is_online</code> e <code class="bg-slate-100 font-mono text-[10px] text-slate-800 px-1 rounded">last_heartbeat</code> da tabela <code class="bg-slate-100 font-mono text-[10px] text-slate-800 px-1 rounded">users</code>, com heartbeat periódico enviado pelo cliente. Como o banco é local e indexado, o custo é desprezível e não há dependência de serviços externos.
+              </p>
+            </div>
+
+            <div class="p-5 bg-indigo-50/50 rounded-2xl border border-indigo-100">
+              <h4 class="font-bold text-indigo-900 text-sm flex items-center gap-2 mb-1">
+                C. Carga Inicial de Escolas e Índices no SQLite
+              </h4>
+              <p class="text-xs text-indigo-750 leading-relaxed">
+                A listagem integral das escolas e suas informações funcionais de toda a circunscrição da SRE de Januária está compilada em <code class="bg-slate-100 font-mono text-[10px] text-slate-800 px-1 rounded">src/seeds/schools.ts</code> e é semeada automaticamente na tabela <code class="bg-slate-100 font-mono text-[10px] text-slate-800 px-1 rounded">schools</code> na primeira execução. O banco usa modo WAL, chaves primárias e índices nas colunas de consulta, mantendo rápidas a criação de guias, a seleção de escolas, o preenchimento de termos funcionais e o processamento de PDFs.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 9: SETUP -->
+      <section id="setup" class="bg-white rounded-3xl border border-slate-100 p-8 shadow-sm scroll-mt-28 print-border">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-5 mb-6">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">09</div>
+          <h3 class="text-2xl font-black text-slate-900 tracking-tight">9. Guia Passo a Passo de Instalação e Implantação</h3>
+        </div>
+        
+        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+          Siga o roteiro passo a passo oficial de engenharia para provisionar, configurar e rodar o ecossistema completo do SISAP Januária em servidores próprios de homologação ou produção corporativa:
+        </p>
+
+        <!-- Cronograma de Passos de Implantação -->
+        <div class="space-y-8 relative before:absolute before:inset-0 before:left-3.5 before:w-0.5 before:bg-slate-150">
+          
+          <div class="flex gap-4 relative">
+            <div class="w-8 h-8 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 z-10 shadow-md">
+              1
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-slate-900 mb-1">Passo 1: Instalação de Ferramentas de Linha de Comando (CLI)</h4>
+              <p class="text-xs text-slate-500 leading-relaxed mb-2">
+                Instale o motor do NodeJS (versão 24 ou superior, necessária para o módulo nativo <code class="bg-slate-100 font-mono text-[10px] text-slate-800 px-1 rounded">node:sqlite</code>) na máquina de implantação. Em seguida, clone o repositório principal e instale todas as dependências em lote usando os comandos do terminal de forma integrada:
+              </p>
+              <pre class="bg-slate-900 text-slate-300 p-4 rounded-xl text-[10px] font-mono leading-relaxed overflow-x-auto border border-slate-850">
+git clone https://github.com/governo-mg/sisap-januaria.git
+cd sisap-januaria
+npm install</pre>
+            </div>
+          </div>
+
+          <div class="flex gap-4 relative">
+            <div class="w-8 h-8 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 z-10 shadow-md">
+              2
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-slate-900 mb-1">Passo 2: Preparação do Banco de Dados SQLite</h4>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                Não é necessário criar projeto em nenhum serviço de nuvem. O banco SQLite é criado automaticamente em <code class="bg-slate-100 font-mono text-[10px] text-slate-800 px-1 rounded">data/sisap.sqlite</code> na primeira inicialização do servidor. A pasta <code class="bg-slate-100 font-mono text-[10px] text-slate-800 px-1 rounded">data/</code> é criada sozinha e deve ser mantida em backup.
+              </p>
+              <ul class="text-xs text-slate-500 leading-normal pl-4 list-disc marker:text-indigo-500 my-2 space-y-1">
+                <li><strong>Esquema automático:</strong> tabelas <code class="bg-slate-100 font-mono px-1 rounded">users</code>, <code class="bg-slate-100 font-mono px-1 rounded">sessions</code>, <code class="bg-slate-100 font-mono px-1 rounded">schools</code>, <code class="bg-slate-100 font-mono px-1 rounded">guides</code>, <code class="bg-slate-100 font-mono px-1 rounded">notices</code>, <code class="bg-slate-100 font-mono px-1 rounded">settings</code> e <code class="bg-slate-100 font-mono px-1 rounded">pdf_signatures</code>.</li>
+                <li><strong>Usuários iniciais:</strong> administradores são semeados com a senha <code class="bg-slate-100 font-mono px-1 rounded">123456</code> e troca obrigatória no primeiro acesso.</li>
+                <li><strong>Sem login Google:</strong> a autenticação usa o login (parte antes do <code class="bg-slate-100 font-mono px-1 rounded">@</code> do e-mail) e senha.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex gap-4 relative">
+            <div class="w-8 h-8 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 z-10 shadow-md">
+              3
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-slate-900 mb-1">Passo 3: Configuração das Variáveis de Ambiente (.env)</h4>
+              <p class="text-xs text-slate-500 leading-relaxed mb-2">
+                Crie o arquivo <code class="bg-slate-100 font-mono text-[10px] text-slate-800 px-1 rounded font-bold">.env</code> na pasta raiz do projeto. Todas as variáveis são opcionais; os valores abaixo refletem o padrão local:
+              </p>
+              <pre class="bg-slate-900 text-slate-300 p-4 rounded-xl text-[10px] font-mono leading-relaxed overflow-x-auto border border-slate-850">
+PORT=3000
+HOST=0.0.0.0
+# DB_PATH=./data/sisap.sqlite</pre>
+            </div>
+          </div>
+
+          <div class="flex gap-4 relative">
+            <div class="w-8 h-8 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 z-10 shadow-md">
+              4
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-slate-900 mb-1">Passo 4: Execução do Servidor (Desenvolvimento e Produção)</h4>
+              <p class="text-xs text-slate-500 leading-relaxed mb-2">
+                Em desenvolvimento, um único processo Express serve a API SQLite e o front-end Vite com recarregamento automático. Em produção, compile o bundle e inicie o servidor:
+              </p>
+              <pre class="bg-slate-900 text-slate-300 p-4 rounded-xl text-[10px] font-mono leading-relaxed overflow-x-auto border border-slate-850">
+npm run dev    # desenvolvimento em http://localhost:3000
+npm run build  # gera dist/
+npm start      # produção em http://localhost:3000</pre>
+            </div>
+          </div>
+
+          <div class="flex gap-4 relative">
+            <div class="w-8 h-8 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 z-10 shadow-md">
+              5
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-slate-900 mb-1">Passo 5: Build de Produção e Publicação</h4>
+              <p class="text-xs text-slate-500 leading-relaxed mb-2">
+                Compile os códigos-fonte da aplicação para obter o bundle estático minificado final e mantenha o servidor Express em execução:
+              </p>
+              <pre class="bg-slate-900 text-slate-300 p-4 rounded-xl text-[10px] font-mono leading-relaxed overflow-x-auto border border-slate-850">
+npm run build
+npm start</pre>
+              <p class="text-xs text-slate-500 leading-relaxed mt-2">
+                O servidor Express entrega o conteúdo de <code class="bg-slate-100 font-mono text-[10px] px-1 rounded text-slate-800 font-semibold">dist/</code> e a API SQLite na mesma porta. Para acesso externo, use um proxy reverso (Nginx, Apache ou IIS) apontando para a porta configurada em <code class="bg-slate-100 font-mono text-[10px] px-1 rounded text-slate-800 font-semibold">PORT</code>.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Rodapé Corporativo e Informações Adicionais -->
+  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 py-8 mt-16 print:hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs space-y-3">
+      <p class="font-bold text-slate-300 tracking-wide uppercase text-sm">SISAP JANUÁRIA - PORTAL DE DOCUMENTAÇÃO E AUDITORIA TÉCNICA</p>
+      <p class="max-w-xl mx-auto text-slate-400 leading-normal">
+        Documentação unificada revisada e homologada para garantir conformidade estrita com as diretrizes e regras operacionais da Superintendência Regional de Ensino de Januária/MG.
+      </p>
+      <p class="text-[10px] text-slate-500 font-mono">
+        © 2026 Superintendência Regional de Ensino (SRE) de Januária. Compilado de forma estável.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
